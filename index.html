@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px 20px;
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        radial-gradient(circle at 15% 15%, #ff4f9a45, transparent 35%),
+        radial-gradient(circle at 85% 85%, #f9a8d455, transparent 35%),
+        #1c1020;
+}
+
+
+input {
+    width: 100%;
+    max-width: 380px;
+    height: 58px;
+    padding: 0 22px;
+
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 192, 221, 0.2);
+    border-radius: 16px;
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #e6a9c5;
+    text-transform: capitalize;
+}
+
+input:hover {
+    border-color: #ff6fae;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+input:focus {
+    border-color: #ff5c9d;
+    box-shadow: 0 0 0 4px #ff5c9d25;
+}
+
+
+
+button {
+    width: 100%;
+    max-width: 380px;
+    height: 58px;
+
+    border: none;
+    border-radius: 16px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        110deg,
+        #ec4899,
+        #f472b6,
+        #fb7185
+    );
+
+    box-shadow: 0 10px 30px #ec489945;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px #ec489970;
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+#demo {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 15px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    color: white;
+
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid #fbcfe855;
+    border-radius: 24px;
+}
+
+
+    </style>
+</head>
+<body>
+    <input type="text" placeholder="year">
+    <input type="text" placeholder="month">
+    <input type="text" placeholder="day">
+    <button onclick="mycalc()">calc</button>
+    <h1 id="demo"></h1>
+
+</body>
+<script>
+    const demo = document.getElementById('demo')
+    const inp = document.querySelectorAll('input')
+    let res = 0 
+    function mycalc() {
+        let _year = new Date().getFullYear()
+        
+
+        res =( _year - inp[0].value)*365
+        res = res + ((12- inp[1].value)*30)
+        res = res + (30 - inp[2].value)
+
+        demo.innerHTML=`
+        <h3>your age is : ${ _year - inp[0].value}</h3>
+        <h3>days of your life : ${res}</h3>
+        <h3>hours of your life : ${(res*24)}</h3>
+        <h3>minutes of your life : ${(res*24)*60}</h3>
+        <h3>second of your life : ${(res*24)*3600}</h3>
+        
+        `
+        
+    }
+</script>
+</html>
