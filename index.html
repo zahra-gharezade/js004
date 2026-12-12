@@ -29,6 +29,100 @@ body {
         radial-gradient(circle at 85% 85%, #f9a8d455, transparent 35%),
         #1c1020;
 }
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 82px;
+    padding: 14px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: rgba(255, 255, 255, 0.065);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(255, 207, 232, 0.28);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.logo {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+}
+
+.logo span {
+    background: linear-gradient(110deg, #ec4899, #f472b6, #fb7185);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    color: #e6a9c5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 111, 174, 0.35);
+}
+
+nav a.active {
+    color: #fff;
+    background: rgba(255, 92, 157, 0.18);
+    border-color: rgba(255, 92, 157, 0.45);
+    box-shadow: 0 0 0 2px #ff5c9d25;
+}
+
+/* برای اینکه محتوا زیر هدر نیفته */
+body {
+    padding-top: 120px;
+}
+
+@media (max-width: 720px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 18px;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    body {
+        padding-top: 190px;
+    }
+}
 
 
 input {
@@ -121,10 +215,21 @@ button:active {
     border-radius: 24px;
 }
 
-
     </style>
 </head>
 <body>
+     <header>
+        <a href="#" class="logo">Age<span>Calc</span></a>
+
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Calculator</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
     <input type="text" placeholder="year">
     <input type="text" placeholder="month">
     <input type="text" placeholder="day">
